@@ -1,3 +1,6 @@
+triggers {
+    pollSCM('H/2 * * * *')
+}
 pipeline {
     agent any
 
