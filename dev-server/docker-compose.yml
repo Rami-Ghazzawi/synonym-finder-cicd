@@ -1,6 +1,6 @@
 services:
   dev-server:
-    build: ./dev-server
+    build: ./
     container_name: dev-server
     ports:
       - "2222:22"
@@ -11,8 +11,9 @@ services:
   jenkins:
     build: ./jenkins
     container_name: jenkins
+    user: root
     ports:
-      - "8080:8080"
+      - "8040:8080"
     volumes:
       - jenkins_data:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
