@@ -1,0 +1,12 @@
+services:
+  dev-server:
+    build: ./dev-server
+    container_name: dev-server
+    ports:
+      - "2222:22"
+    volumes:
+      - dev-workspace:/home/dev/workspace
+    restart: unless-stopped
+
+volumes:
+  dev-workspace:
