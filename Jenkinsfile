@@ -10,7 +10,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t restaurant-app .'
+                sh 'docker build -t restaurant-app ./app'
             }
         }
 
