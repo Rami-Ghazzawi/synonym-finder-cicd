@@ -1,2 +1,6 @@
-ssh_key.txt
-authorized_key
+ssh_key*
+*.pem
+*.key
+.env
+__pycache__/
+node_modules/
