@@ -1,3 +1,0 @@
-2. Where the file is stored. Physically it sits inside the container, in /home/dev/workspace. Docker keeps that folder in the named volume on your PC's disk, which is why it survives a restart. VSCode on your PC is only a window onto it.
-
-3. Why disable passwords. A password can be guessed, and bots scan SSH ports constantly. A private key is far too long to guess, and it never travels over the network.
