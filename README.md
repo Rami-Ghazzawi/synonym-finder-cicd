@@ -44,11 +44,9 @@ Compose manages the infrastructure. Jenkins manages the application. They are ke
 │   ├── docker-compose.yml
 │   ├── Dockerfile
 │   └── jenkins
-├── docs
-│   ├── QAs
-│   └── README.md
 ├── .gitignore
 ├── Jenkinsfile
+├── README.md
 ├── scripts
 │   └── push.sh
 └── ssh_key.txt
