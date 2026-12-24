@@ -27,17 +27,6 @@ services:
       - synonym-network
     restart: unless-stopped
 
-  app:
-    build:
-      context: ../app
-      dockerfile: Dockerfile
-    container_name: app
-    ports:
-      - "8081:80"
-    networks:
-      - synonym-network
-    restart: unless-stopped
-
   backend:
     build:
       context: ../backend
@@ -54,4 +43,3 @@ volumes:
 networks:
   synonym-network:
     driver: bridge
-
