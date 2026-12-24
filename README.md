@@ -72,7 +72,7 @@ If a host port is already taken on your machine, change only the **left** number
 ## 5. Quick start
 
 ```bash
-	git clone https://github.com/Rami-Ghazzawi/synonym-finder-cicd
+git clone https://github.com/Rami-Ghazzawi/synonym-finder-cicd
 cd synonym-finder-cicd/dev-server
 docker compose up -d --build
 docker compose ps

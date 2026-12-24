@@ -23,7 +23,7 @@ pipeline {
                 // Remove old container
                 sh 'docker rm -f restaurant-app || true'
                 // Run new container
-                sh 'docker run -d --name restaurant-app -p 8081:80 restaurant-app'
+                sh 'docker run -d --name restaurant-app --network synonym-network -p 8081:80 restaurant-app'
             }
         }
     }
