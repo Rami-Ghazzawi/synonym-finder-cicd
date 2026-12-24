@@ -30,17 +30,24 @@ if find "$TARGET" \( -name "*.pem" -o -name "*_key" -o -name "ssh_key*" \) -prin
     echo "Error: Sensitive files detected. Aborting." >&2
     exit 1
 fi
-
-git add -- "$TARGET"
-
-git commit -m "$MESSAGE"
-
-if ! git pull --rebase; then
-    echo "Error: Pull failed. Possible conflict. Resolve manually." >&2
+if ! git diff --cached --quiet; then
+    echo "Error: Other staged changes exist." >&2
     exit 1
 fi
-if ! git push; then
-    echo "Error: Push failed." >&2
-    exit 1
+git add -- "$TARGET"
+
+if git diff --cached --quiet; then
+    echo "No changes to commit."
+else
+    git commit -m "$MESSAGE"
+fi
+
+BRANCH=$(git branch --show-current)
+
+if git rev-parse --verify '@{upstream}' >/dev/null 2>&1; then
+    git pull --rebase
+    git push
+else
+    git push -u origin "$BRANCH"
 fi
 echo "Done: pushed $TARGET"
