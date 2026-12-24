@@ -32,6 +32,8 @@ services:
       context: ../app
       dockerfile: Dockerfile
     container_name: app
+    ports:
+      - "8081:80"
     networks:
       - synonym-network
     restart: unless-stopped
