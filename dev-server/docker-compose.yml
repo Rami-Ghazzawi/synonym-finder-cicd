@@ -42,4 +42,5 @@ volumes:
 
 networks:
   synonym-network:
+    name: synonym-network
     driver: bridge
